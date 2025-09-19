@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Hãi Store</title>
+  </head>
+  <body>
+    <header>
+      <div
+        class="logo"
+        tabindex="0"
+        aria-label="Trang chủ"
+        onclick="resetView()"
+        onkeydown="if(event.key==='Enter') resetView()"
+      >
+        Phúc Hãi Store
+      </div>
+      <nav aria-label="Danh mục chính">
+        <ul id="categoryMenu">
+          <li tabindex="0" data-category="Điện thoại">Điện thoại</li>
+          <li tabindex="0" data-category="Laptop">Laptop</li>
+          <li tabindex="0" data-category="Thời trang">Thời trang</li>
+          <li tabindex="0" data-category="Đồ gia dụng">Đồ gia dụng</li>
+          <li tabindex="0" data-category="Đồ ăn, đồ uống">Đồ ăn, đồ uống</li>
+          <li tabindex="0" data-category="Sức khỏe">Sức khỏe</li>
+        </ul>
+      </nav>
+      <div class="search-bar" role="search">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Tìm kiếm sản phẩm..."
+          aria-label="Tìm kiếm sản phẩm"
+        />
+        <button onclick="searchProducts()" aria-label="Tìm kiếm">Tìm</button>
+      </div>
+      <div
+        class="cart"
+        role="button"
+        aria-label="Giỏ hàng"
+        tabindex="0"
+        onclick="openCart()"
+        onkeydown="if(event.key==='Enter') openCart()"
+      >
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M7 4h-2l-3 9v7a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-7l-3-9h-2l-3 7h4l-1 3h-8l1-3h4l-3-7zm0 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0-2 2 2 2 0 0 0 2-2z"
+          />
+        </svg>
+        <div class="cart-count" id="cartCount">0</div>
+      </div>
+    </header>
+
+    <main>
+      <div
+        class="banner"
+        role="img"
+        aria-label="Khuyến mãi lớn - Giảm giá đến 50%"
+      ></div>
+      <h2 id="contentTitle" class="section-title">Sản phẩm nổi bật</h2>
+      <div
+        id="contentArea"
+        aria-live="polite"
+        aria-atomic="true"
+        style="flex-grow: 1"
+      >
+        <!-- Either product grid or cart details are shown here dynamically -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Product cards inserted here by JavaScript -->
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>© Shop nền tảng trực tuyến mua sắm hàng đầu</p>
+      <p>
+        <a href="#">Chính sách bảo mật</a> |
+        <a href="#">Điều khoản sử dụng</a> | <a href="#">Hỗ trợ khách hàng</a> |
+        <a href="#">Liên hệ</a>
+      </p>
+    </footer>
+
+    <script src="scripts.js"></script>
+  </body>
+</html>
